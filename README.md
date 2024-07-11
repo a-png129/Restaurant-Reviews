@@ -14,7 +14,7 @@ This is then stored in a collection of reviews, from which users can ask to see 
 
 Personally, I really enjoy visiting different restaurants and documenting new experiences, and I believe this application can be useful to anyone else who feels the same. As someone who is indecisive and has a bad memory, the documentation of restaurant reviews will help me make quick, easy decisions the next time someone asks me for food recommendations or the next time I’m deciding where I should eat for lunch.
 
-# User Stories
+## User Stories
 - As a user, I want to be able to add a restaurant review to my collection and specify the restaurant name, the location, the restaurant type, my rating out of 10, and additional comments. 
 - As a user, I want to be able to view the list of restaurant names in my collection. 
 - As a user, I want to be able to remove a restaurant review from my collection. 
