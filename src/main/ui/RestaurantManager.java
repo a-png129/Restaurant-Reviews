@@ -6,6 +6,10 @@ import model.Restaurant;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+// A class representing a restaurant manager application that allows the user
+// to add restaurants and rate restaurants that have been added. 
+// NOTE: the overarching structure of this class (particularly, methods involving 
+// user input) is based on the FlashcardReviewer from lab 3.
 public class RestaurantManager {
 
     private ArrayList<Restaurant> restaurants;
@@ -29,30 +33,28 @@ public class RestaurantManager {
         }
     }
 
-    // EFFECTS: displays and processes inputs for the main menu
+    // MODIFIES: this
+    // EFFECTS: displays and processes user inputs for the main menu
     private void handleMainMenu() {
-        displayMainMenu();
-        String input = scanner.nextLine();
-        processMainMenuCommands(input);
-    }
-
-    // EFFECTS: displays list of commands that can be used in the main menu
-    private void displayMainMenu() {
         System.out.println("Please select an option:");
         System.out.println("a: Add new restaurant");
         System.out.println("v: View restaurants");
         System.out.println("q: Quit application");
         printLineBreak();
+        
+        String input = scanner.nextLine();
+        processMainMenu(input);
     }
 
+    // MODIFIES: this
     // EFFECTS: processes user's input in main menu
-    private void processMainMenuCommands(String input) {
+    private void processMainMenu(String input) {
         switch (input) {
             case "a":
                 addNewRestaurant();
                 break;
             case "v":
-                displayRestaurants(restaurants);
+                displayAllRestaurants();
                 break;
             case "q":
                 quit();
@@ -81,45 +83,44 @@ public class RestaurantManager {
         printLineBreak();
     }
 
-    // EFFECTS: displays list of restaurant names with index number beside name
-    // TODO: separate into displayGivenRestaurants / displayAllRestaurants
-    public void displayRestaurants(ArrayList<Restaurant> restaurantsToView) {
+    // MODIFIES: this
+    // EFFECTS: displays all restaurants in the list
+    private void displayAllRestaurants() {
+        displayGivenRestaurants(restaurants);
+    }
 
-        if (restaurants.isEmpty()) {
-            System.out.println("No restaurants on file.");
+    // MODIFIES: this
+    // EFFECTS: displays names and index number of given list of restaurants
+    private void displayGivenRestaurants(ArrayList<Restaurant> restaurantsToView) {
+        if (restaurantsToView.isEmpty()) {
+            System.out.println("No restaurants to view.");
             return;
         }
-
         int index = 0;
-        ArrayList<Restaurant> currentlyViewed = new ArrayList<>();
-
         printLineBreak();
-
         for (Restaurant restaurant : restaurantsToView) {
-            currentlyViewed.add(restaurant);
             System.out.println("[" + String.valueOf(index) + "] " + restaurant.getName());
             index++;
         }
-
-        handleViewingMenu(currentlyViewed);
+        handleViewingMenu(restaurantsToView);
     }
 
     // MODIFIES: this
     // EFFECTS: displays and processes inputs for the viewing menu
-    private void handleViewingMenu(ArrayList<Restaurant> currentlyViewed) {
+    private void handleViewingMenu(ArrayList<Restaurant> currentlyViewedRs) {
         printLineBreak();
         System.out.println("Please select an option: ");
         System.out.println("f: filter view");
         System.out.println("s: select restaurant");
 
         String input = scanner.nextLine();
-  
+
         switch (input) {
             case "f":
                 handleFilterMenu();
                 break;
             case "s":
-                selectRestaurant(currentlyViewed);
+                selectRestaurant(currentlyViewedRs);
                 break;
             default:
                 System.out.println("Invalid input. Please select one of the options.");
@@ -127,7 +128,8 @@ public class RestaurantManager {
         printLineBreak();
     }
 
-    // EFFECTS: displays and processes inputs for the filter view menu
+    // MODIFIES: this
+    // EFFECTS: displays and processes user inputs for the filter view menu
     private void handleFilterMenu() {
         printLineBreak();
         System.out.println("Please select an option: ");
@@ -136,10 +138,10 @@ public class RestaurantManager {
         printLineBreak();
 
         String input = scanner.nextLine();
-
         processFilterMenuCommands(input);
     }
 
+    // MODIFIES: this
     // EFFECTS: processes user's input in the filter view menu
     private void processFilterMenuCommands(String input) {
         switch (input) {
@@ -154,43 +156,45 @@ public class RestaurantManager {
         }
     }
 
+    // MODIFIES: this
     // EFFECTS: displays only restaurants that have not been reviewed 
     private void filterUnreviewed() {
-        ArrayList<Restaurant> restaurantsToView = new ArrayList<>();
-        for (Restaurant res : restaurants) {
-            if (res.getReview() == null) {
-                restaurantsToView.add(res);
+        ArrayList<Restaurant> unreviewed = new ArrayList<>();
+        for (Restaurant restaurant : restaurants) {
+            if (!restaurant.isReviewed()) {
+                unreviewed.add(restaurant);
             }
         }
-        displayRestaurants(restaurantsToView);
-    }
-
-    // EFFECTS: displays only restaurants that have been reviewed
-    private void filterReviewed() {
-        ArrayList<Restaurant> restaurantsToView = new ArrayList<>();
-        for (Restaurant res : restaurants) {
-            if (res.getReview() != null) {
-                restaurantsToView.add(res);
-            }
-        }
-        displayRestaurants(restaurantsToView);
+        displayGivenRestaurants(unreviewed);
     }
 
     // MODIFIES: this
+    // EFFECTS: displays only restaurants that have been reviewed
+    private void filterReviewed() {
+        ArrayList<Restaurant> reviewed = new ArrayList<>();
+        for (Restaurant restaurant : restaurants) {
+            if (restaurant.isReviewed()) {
+                reviewed.add(restaurant);
+            }
+        }
+        displayGivenRestaurants(reviewed);
+    }
+
+    // REQUIRES: currentlyViewedRs.size() > 0
+    // MODIFIES: this
     // EFFECTS: selects a restaurant corresponding to inputted index, displays restaurant details
-    private void selectRestaurant(ArrayList<Restaurant> currentlyViewed) {
+    private void selectRestaurant(ArrayList<Restaurant> currentlyViewedRs) {
         printLineBreak();
         System.out.println("Please enter the number of the restaurant you would like to select:");
         String input = scanner.nextLine();
-        selectedRestaurant = currentlyViewed.get(Integer.valueOf(input));
+        selectedRestaurant = currentlyViewedRs.get(Integer.valueOf(input));
 
         Review selectedReview = selectedRestaurant.getReview();
 
         printLineBreak();
         System.out.println(selectedRestaurant.getName());
         System.out.println(selectedRestaurant.getAddress());
-
-        if (null != selectedReview) {
+        if (selectedRestaurant.isReviewed()) {
             System.out.println("Rating: " + selectedReview.getRating());
             System.out.println("Comments: " + selectedReview.getComments());
         }
@@ -198,12 +202,14 @@ public class RestaurantManager {
         handleRestaurantMenu();
     }
 
+    // MODIFIES: this
     // EFFECTS: displays and processes inputs for the restaurant menu
     private void handleRestaurantMenu() {
         printLineBreak();
         System.out.println("Please select an option: ");
         System.out.println("a: add review");
         System.out.println("d: delete review");
+        System.out.println("r: return to main menu");
         printLineBreak();
 
         String input = scanner.nextLine();
@@ -211,6 +217,7 @@ public class RestaurantManager {
         processRestaurantMenuCommands(input);
     }
 
+    // MODIFIES: this
     // EFFECTS: processes inputs for the restaurant menu
     private void processRestaurantMenuCommands(String input) {
         switch (input) {
@@ -219,6 +226,9 @@ public class RestaurantManager {
                 break;
             case "d":
                 deleteReview();
+                break;
+            case "r":
+                goToMainMenu(); 
                 break;
             default:
                 System.out.println("Invalid input. Please select one of the options.");
@@ -265,13 +275,18 @@ public class RestaurantManager {
     }
 
     // MODIFIES: this
+    // EFFECTS: returns to main menu
+    private void goToMainMenu() {
+        handleMainMenu();
+    }
+
+    // MODIFIES: this
     // EFFECTS: marks the program as not running
-    public void quit() {
+    private void quit() {
         programRunning = false;
     }
 
-    // EFFECTS: prints out a line of dashes to act as a divider
-    // TODO
+    // EFFECTS: prints out a line to act as a divider
     private void printLineBreak() {
         System.out.println("-----------------------------------");
     }

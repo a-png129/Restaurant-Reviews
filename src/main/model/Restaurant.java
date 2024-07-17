@@ -1,5 +1,6 @@
 package model;
 
+// A class representing a restaurant with a name, address, and review slot
 public class Restaurant {
 
     private String name;
@@ -11,6 +12,17 @@ public class Restaurant {
         this.name = name;
         this.address = address;
         this.review = null;
+    }
+
+    // EFFECTS: adds a new review to the restaurant with the given rating and comments
+    public void addReview(int rating, String comments) {
+        Review review = new Review(rating, comments);
+        this.review = review;
+    }
+
+    // EFFECTS: returns true if the restaurant has a review, and false if not
+    public Boolean isReviewed() {
+        return (this.review != null);
     }
 
     public String getName() {
@@ -34,11 +46,6 @@ public class Restaurant {
     }
 
     public void setReview(Review review) {
-        this.review = review;
-    }
-
-    public void addReview(int rating, String comments) {
-        Review review = new Review(rating, comments);
         this.review = review;
     }
 }

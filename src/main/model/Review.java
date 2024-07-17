@@ -1,5 +1,6 @@
 package model;
 
+// A class representing a review for a restaurant with a rating and comments
 public class Review {
     
     private int rating;
