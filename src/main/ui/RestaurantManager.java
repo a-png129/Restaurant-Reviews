@@ -81,7 +81,6 @@ public class RestaurantManager {
 
         printLineBreak();
         System.out.println("New restaurant added!");
-        printLineBreak();
     }
 
     // MODIFIES: this
@@ -257,7 +256,6 @@ public class RestaurantManager {
 
         printLineBreak();
         System.out.println("New review added!");
-        printLineBreak();
     }
 
     // MODIFIES: this
@@ -279,12 +277,12 @@ public class RestaurantManager {
             default:
                 System.out.println("Invalid input. Please select one of the options.");
         }
-        printLineBreak();
     }
 
     // MODIFIES: this
     // EFFECTS: marks the program as not running
     private void quit() {
+        System.out.println("exiting Restaurant Review Manager.");
         programRunning = false;
     }
 
