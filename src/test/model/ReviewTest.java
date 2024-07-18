@@ -16,14 +16,30 @@ public class ReviewTest {
     }
 
     @Test
+    void testReview() {
+        assertEquals(0, r1.getRating());
+        assertEquals("bad", r1.getComments());
+        assertEquals(5, r2.getRating());
+        assertEquals("mid", r2.getComments());
+    }
+
+    @Test
     void testSetRating() {
         r1.setRating(9);
         assertEquals(9, r1.getRating());
+        r2.setRating(10);
+        assertEquals(10, r2.getRating());
+        r2.setRating(0);
+        assertEquals(0, r2.getRating());
     }
 
     @Test
     void testSetComments() {
         r1.setComments("better now");
         assertEquals("better now", r1.getComments());
+        r2.setComments("perfect");
+        assertEquals("perfect", r2.getComments());
+        r2.setComments("got worse");
+        assertEquals("got worse", r2.getComments());
     }
 }

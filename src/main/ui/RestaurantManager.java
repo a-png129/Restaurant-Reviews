@@ -36,6 +36,7 @@ public class RestaurantManager {
     // MODIFIES: this
     // EFFECTS: displays and processes user inputs for the main menu
     private void handleMainMenu() {
+        printLineBreak();
         System.out.println("Please select an option:");
         System.out.println("a: Add new restaurant");
         System.out.println("v: View restaurants");
@@ -106,15 +107,23 @@ public class RestaurantManager {
     }
 
     // MODIFIES: this
-    // EFFECTS: displays and processes inputs for the viewing menu
+    // EFFECTS: displays and processes user inputs for the viewing menu
     private void handleViewingMenu(ArrayList<Restaurant> currentlyViewedRs) {
         printLineBreak();
         System.out.println("Please select an option: ");
         System.out.println("f: filter view");
         System.out.println("s: select restaurant");
+        System.out.println("b: back to main menu");
+        printLineBreak();
 
         String input = scanner.nextLine();
+        processViewingMenu(input, currentlyViewedRs);
+    }
 
+    // REQUIRES: currentlyViewedRs.size() > 0
+    // MODIFIES: this
+    // EFFECTS: processes user inputs for the viewing menu
+    private void processViewingMenu(String input, ArrayList<Restaurant> currentlyViewedRs) {
         switch (input) {
             case "f":
                 handleFilterMenu();
@@ -122,10 +131,11 @@ public class RestaurantManager {
             case "s":
                 selectRestaurant(currentlyViewedRs);
                 break;
+            case "b":
+                return;
             default:
                 System.out.println("Invalid input. Please select one of the options.");
         }
-        printLineBreak();
     }
 
     // MODIFIES: this
@@ -198,7 +208,6 @@ public class RestaurantManager {
             System.out.println("Rating: " + selectedReview.getRating());
             System.out.println("Comments: " + selectedReview.getComments());
         }
-
         handleRestaurantMenu();
     }
 
@@ -228,8 +237,7 @@ public class RestaurantManager {
                 deleteReview();
                 break;
             case "r":
-                goToMainMenu(); 
-                break;
+                return;
             default:
                 System.out.println("Invalid input. Please select one of the options.");
         }
@@ -272,12 +280,6 @@ public class RestaurantManager {
                 System.out.println("Invalid input. Please select one of the options.");
         }
         printLineBreak();
-    }
-
-    // MODIFIES: this
-    // EFFECTS: returns to main menu
-    private void goToMainMenu() {
-        handleMainMenu();
     }
 
     // MODIFIES: this

@@ -7,11 +7,13 @@ import org.junit.jupiter.api.Test;
 public class RestaurantTest {
 
     private Restaurant restaurant1;
+    private Restaurant restaurant2;
     private Review review1;
 
     @BeforeEach
     void runBefore() {
         restaurant1 = new Restaurant("r1", "1234 street");
+        restaurant2 = new Restaurant("r2", "2345 some address");
         review1 = new Review(9, "good");
     }
 
@@ -20,18 +22,25 @@ public class RestaurantTest {
         assertEquals("r1", restaurant1.getName());
         assertEquals("1234 street", restaurant1.getAddress());
         assertEquals(null, restaurant1.getReview());
+        assertEquals("r2", restaurant2.getName());
+        assertEquals("2345 some address", restaurant2.getAddress());
+        assertEquals(null, restaurant2.getReview()); 
     }
 
     @Test
     void testSetName() {
         restaurant1.setName("new restaurant");
         assertEquals("new restaurant", restaurant1.getName());
+        restaurant2.setName("new name");
+        assertEquals("new name", restaurant2.getName());
     }
 
     @Test
     void testSetAddress() {
         restaurant1.setAddress("345 new address");
         assertEquals("345 new address", restaurant1.getAddress());
+        restaurant2.setAddress("492 different street");
+        assertEquals("492 different street", restaurant2.getAddress());
     }
 
     @Test
@@ -57,5 +66,4 @@ public class RestaurantTest {
         restaurant1.setReview(null);
         assertFalse(restaurant1.isReviewed());
     }
-
 }

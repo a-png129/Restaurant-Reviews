@@ -1,6 +1,6 @@
 package model;
 
-// A class representing a restaurant with a name, address, and review slot
+// A class representing a restaurant with a name, address, and a slot for a review 
 public class Restaurant {
 
     private String name;
