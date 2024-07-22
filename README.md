@@ -13,3 +13,5 @@ Personally, I really enjoy visiting different restaurants and documenting new ex
 - As a user, I want to be able to select a restaurant name in my collection and view it in detail (restaurant name, restaurant address, rating, and comments).  
 - As a user, I want to be able to add a review to a selected restaurant in the manager app, giving it a rating out of 10 and writing my comments.  
 - As a user, I want to be able to remove a review from a selected restaurant in the manager app.  
+- As a user, I want to have the option to save my restaurant information when I select the quit option from the main menu.  
+- As a user, I want to have the option to load my restaurant information from file when I start the application.  
