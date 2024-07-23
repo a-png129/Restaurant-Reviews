@@ -1,7 +1,11 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // A class representing a restaurant with a name, address, and a slot for a review 
-public class Restaurant {
+public class Restaurant implements Writable {
 
     private String name;
     private String address;
@@ -47,5 +51,16 @@ public class Restaurant {
 
     public void setReview(Review review) {
         this.review = review;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("address", address);
+        if (review != null) {
+            json.put("review", review.toJson());
+        } 
+        return json;
     }
 }

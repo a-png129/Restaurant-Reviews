@@ -1,0 +1,14 @@
+{"restaurants": [
+    {
+        "address": "1234 some street",
+        "name": "restaurant 1"
+    },
+    {
+        "address": "5678 another address",
+        "review": {
+            "comments": "good",
+            "rating": 9
+        },
+        "name": "restaurant 2"
+    }
+]}

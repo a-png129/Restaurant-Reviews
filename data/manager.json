@@ -1,0 +1,18 @@
+{"restaurants": [
+    {
+        "address": "Grandview Hwy",
+        "review": {
+            "comments": "pretty good",
+            "rating": 8
+        },
+        "name": "McDonald's"
+    },
+    {
+        "address": "East Hastings",
+        "name": "Pizza Hut"
+    },
+    {
+        "address": "forestry building",
+        "name": "Tim Horton's"
+    }
+]}

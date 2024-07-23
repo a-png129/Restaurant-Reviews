@@ -1,7 +1,11 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // A class representing a review for a restaurant with a rating and comments
-public class Review {
+public class Review implements Writable {
     
     private int rating;
     private String comments;
@@ -26,5 +30,13 @@ public class Review {
 
     public void setComments(String comments) {
         this.comments = comments;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("rating", rating);
+        json.put("comments", comments);
+        return json;
     }
 }
