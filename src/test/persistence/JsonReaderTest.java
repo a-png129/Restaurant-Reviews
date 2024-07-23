@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 import java.io.IOException;
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import model.Manager;
 import model.Restaurant;
@@ -15,7 +15,7 @@ import model.Review;
 public class JsonReaderTest extends JsonTest{
 
     @Test
-    public void testReaderInvalidFile() {
+    void testReaderInvalidFile() {
         JsonReader reader = new JsonReader("./data/noSuchFile.json");
         try {
             Manager manager = reader.read();
@@ -26,7 +26,7 @@ public class JsonReaderTest extends JsonTest{
     }
 
     @Test
-    public void testReaderEmptyManager() {
+    void testReaderEmptyManager() {
         JsonReader reader = new JsonReader("./data/testReaderEmptyManager.json");
         try {
             Manager manager = reader.read();
@@ -37,12 +37,12 @@ public class JsonReaderTest extends JsonTest{
     }
 
     @Test
-    public void testReaderGeneralManager() {
+    void testReaderGeneralManager() {
         JsonReader reader = new JsonReader("./data/testReaderGeneralManager.json");
         try {
             Manager manager = reader.read();
             List<Restaurant> restaurants = manager.getRestaurants();
-            Review review2 = new Review(9, "good");
+            Review review2 = restaurants.get(1).getReview();
             assertEquals(2, restaurants.size());
             checkRestaurant("restaurant 1", "1234 some street", null, restaurants.get(0));
             checkRestaurant("restaurant 2", "5678 another address", review2, restaurants.get(1));

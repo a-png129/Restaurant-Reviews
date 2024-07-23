@@ -73,8 +73,8 @@ public class JsonReader {
     // MODIFIES: restaurant
     // EFFECTS: parses review from JSON object and adds it to restaurant
     private void addReview(Restaurant restaurant, JSONObject jsonObject) {
-        int rating = jsonObject.getInt("rating");
-        String comments = jsonObject.getString("comments");
+        int rating = jsonObject.getJSONObject("review").getInt("rating");
+        String comments = jsonObject.getJSONObject("review").getString("comments");
         restaurant.addReview(rating, comments);
     }
 }
