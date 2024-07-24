@@ -15,6 +15,8 @@ import java.util.Scanner;
 // to add restaurants and rate restaurants that have been added. 
 // NOTE: the overarching structure of this class (particularly, methods involving 
 // user input) is based on the FlashcardReviewer from lab 3.
+// NOTE: methods relating to data persistence are modelled after JsonSerializationDemo 
+// provided to us as an example for phase 2.
 public class ManagerApp {
     private static final String JSON_STORE = "./data/manager.json";
 
@@ -25,7 +27,7 @@ public class ManagerApp {
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
 
-    // EFFECTS: constructs new restaurant review manager application with starting values
+    // EFFECTS: constructs new manager application with starting values
     public ManagerApp() throws FileNotFoundException {
         printLineBreak();
         System.out.println("Welcome to the Restaurant Review Manager!");
@@ -83,7 +85,7 @@ public class ManagerApp {
     private void loadManager() {
         try {
             manager = jsonReader.read();
-            System.out.println("Loaded previous manager from " + JSON_STORE);
+            System.out.println("Loaded manager from " + JSON_STORE);
         } catch (IOException e) {
             System.out.println("Unable to read from file " + JSON_STORE);
         }
@@ -100,7 +102,6 @@ public class ManagerApp {
         String address = scanner.nextLine();
 
         manager.addRestaurant(new Restaurant(name, address));
-
         printLineBreak();
         System.out.println("New restaurant added!");
     }
@@ -190,15 +191,13 @@ public class ManagerApp {
     // MODIFIES: this
     // EFFECTS: displays only restaurants that have not been reviewed 
     private void filterUnreviewed() {
-        List<Restaurant> unreviewed = manager.getUnreviewedRestaurants();
-        displayGivenRestaurants(unreviewed);
+        displayGivenRestaurants(manager.getUnreviewedRestaurants());
     }
 
     // MODIFIES: this
     // EFFECTS: displays only restaurants that have been reviewed
     private void filterReviewed() {
-        List<Restaurant> reviewed = manager.getReviewedRestaurants();
-        displayGivenRestaurants(reviewed);
+        displayGivenRestaurants(manager.getReviewedRestaurants());
     }
 
     // REQUIRES: currentlyViewedRs.size() > 0

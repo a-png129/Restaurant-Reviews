@@ -11,7 +11,9 @@ import java.util.stream.Stream;
 
 import org.json.*;
 
-// TODO class level specs
+// Represents a reader that reads manager from JSON data stored in file
+// NOTE: classes and methods relating to data persistence are modelled after 
+// JsonSerializationDemo provided to us as an example for phase 2.
 public class JsonReader {
     private String source;
 
@@ -73,8 +75,9 @@ public class JsonReader {
     // MODIFIES: restaurant
     // EFFECTS: parses review from JSON object and adds it to restaurant
     private void addReview(Restaurant restaurant, JSONObject jsonObject) {
-        int rating = jsonObject.getJSONObject("review").getInt("rating");
-        String comments = jsonObject.getJSONObject("review").getString("comments");
+        JSONObject review = jsonObject.getJSONObject("review");
+        int rating = review.getInt("rating");
+        String comments = review.getString("comments");
         restaurant.addReview(rating, comments);
     }
 }

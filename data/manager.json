@@ -2,14 +2,18 @@
     {
         "address": "Grandview Hwy",
         "review": {
-            "comments": "pretty good",
+            "comments": "fries are yum",
             "rating": 8
         },
         "name": "McDonald's"
     },
     {
-        "address": "East Hastings",
-        "name": "Pizza Hut"
+        "address": "East Hastings st",
+        "review": {
+            "comments": "pretty good",
+            "rating": 6
+        },
+        "name": "le Petit Saigon"
     },
     {
         "address": "forestry building",

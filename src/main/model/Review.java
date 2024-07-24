@@ -4,9 +4,10 @@ import org.json.JSONObject;
 
 import persistence.Writable;
 
-// A class representing a review for a restaurant with a rating and comments
+// A class representing a restaurant review with a rating and comments
+// NOTE: methods relating to data persistence are modelled after JsonSerializationDemo 
+// provided to us as an example for phase 2.
 public class Review implements Writable {
-    
     private int rating;
     private String comments;
 
@@ -33,6 +34,7 @@ public class Review implements Writable {
     }
 
     @Override
+    // EFFECTS: returns this review as a JSON object
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("rating", rating);

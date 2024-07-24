@@ -10,26 +10,29 @@ import org.junit.jupiter.api.Test;
 
 import model.Manager;
 import model.Restaurant;
-import model.Review;
 
+// NOTE: classes and methods relating to data persistence are modelled after 
+// JsonSerializationDemo provided to us as an example for phase 2.
 public class JsonReaderTest extends JsonTest{
+    JsonReader reader;
+    Manager manager;
 
     @Test
     void testReaderInvalidFile() {
-        JsonReader reader = new JsonReader("./data/noSuchFile.json");
+        reader = new JsonReader("./data/nonExistentFile.json");
         try {
-            Manager manager = reader.read();
-            fail("IOException expected");
+            manager = reader.read();
+            fail("IOException expected but not thrown");
         } catch (IOException e) {
-            // pass
+            // expected
         }
     }
 
     @Test
     void testReaderEmptyManager() {
-        JsonReader reader = new JsonReader("./data/testReaderEmptyManager.json");
+        reader = new JsonReader("./data/testReaderEmptyManager.json");
         try {
-            Manager manager = reader.read();
+            manager = reader.read();
             assertEquals(0, manager.numRestaurants());
         } catch (IOException e) {
             fail("Couldn't read from file");
@@ -38,14 +41,15 @@ public class JsonReaderTest extends JsonTest{
 
     @Test
     void testReaderGeneralManager() {
-        JsonReader reader = new JsonReader("./data/testReaderGeneralManager.json");
+        reader = new JsonReader("./data/testReaderGeneralManager.json");
         try {
-            Manager manager = reader.read();
+            manager = reader.read();
             List<Restaurant> restaurants = manager.getRestaurants();
-            Review review2 = restaurants.get(1).getReview();
             assertEquals(2, restaurants.size());
-            checkRestaurant("restaurant 1", "1234 some street", null, restaurants.get(0));
-            checkRestaurant("restaurant 2", "5678 another address", review2, restaurants.get(1));
+            checkRestaurant("restaurant 1", "1234 some street", restaurants.get(0));
+            assertEquals(null, restaurants.get(0).getReview());
+            checkRestaurant("restaurant 2", "5678 another address", restaurants.get(1));
+            checkReview(9, "good", restaurants.get(1).getReview());
         } catch (IOException e) {
             fail("Couldn't read from file");
         } 

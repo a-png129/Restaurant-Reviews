@@ -8,22 +8,24 @@ import org.json.JSONArray;
 
 import persistence.Writable;
 
-// TODO add specs
+// A class representing a restaurant manager that keeps track of a list of restaurants
+// NOTE: methods relating to data persistence are modelled after JsonSerializationDemo 
+// provided to us as an example for phase 2.
 public class Manager implements Writable {
     private List<Restaurant> restaurants;
     
-    //
+    // EFFECTS: constructs a new manager with an empty list of restaurants
     public Manager() {
         this.restaurants = new ArrayList<>();
     }
 
-    //
+    // MODIFIES: this
+    // EFFECTS: adds a restaurant to the manager's restaurants
     public void addRestaurant(Restaurant restaurant) {
         restaurants.add(restaurant);
     }
 
-    // REQUIRES: restaurants is not empty (?)
-    // EFFECTS: 
+    // EFFECTS: returns the unreviewed restaurants in restaurants
     public List<Restaurant> getUnreviewedRestaurants() {
         List<Restaurant> unreviewed = new ArrayList<>();
         for (Restaurant restaurant : restaurants) {
@@ -34,7 +36,7 @@ public class Manager implements Writable {
         return unreviewed;
     }
 
-    //
+    // EFFECTS: returns the reviewed restaurants in restaurants
     public List<Restaurant> getReviewedRestaurants() {
         List<Restaurant> reviewed = new ArrayList<>();
         for (Restaurant restaurant : restaurants) {
@@ -45,25 +47,24 @@ public class Manager implements Writable {
         return reviewed;
     }
 
-    //
+    // EFFECTS: returns the number of restaurants in restaurants
     public int numRestaurants() {
         return restaurants.size();
     }
 
-
-    // EFFECTS: returns list of restaurants in the manager
     public List<Restaurant> getRestaurants() {
         return restaurants;
     }
 
     @Override
+    // EFFECTS: returns this manager's restaurants list as a JSON object
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("restaurants", restaurantsToJson());
         return json;
     }
 
-    // 
+    // EFFECTS: returns each restaurant in this manager as a JSON array
     private JSONArray restaurantsToJson() {
         JSONArray jsonArray = new JSONArray();
 

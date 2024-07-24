@@ -6,6 +6,8 @@ import model.Manager;
 import java.io.*;
 
 // Represents a writer that writes JSON respresentation of manager to file
+// NOTE: classes and methods relating to data persistence are modelled after 
+// JsonSerializationDemo provided to us as an example for phase 2.
 public class JsonWriter {
     private static final int TAB = 4;
     private PrintWriter writer;
