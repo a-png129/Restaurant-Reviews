@@ -11,6 +11,7 @@ public class Review implements Writable {
     private int rating;
     private String comments;
 
+    // REQUIRES: rating is an int value from [0, 10]
     // EFFECTS: constructs a new review with the given rating and comments 
     public Review(int rating, String comments) {
         this.rating = rating;

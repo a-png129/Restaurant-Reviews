@@ -19,6 +19,7 @@ public class Restaurant implements Writable {
         this.review = null;
     }
 
+    // REQUIRES: rating is an int value from [0, 10]
     // MODIFIES: this
     // EFFECTS: adds a new review to the restaurant with the given rating and comments
     public void addReview(int rating, String comments) {

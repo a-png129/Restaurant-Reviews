@@ -13,7 +13,7 @@ import model.Restaurant;
 
 // NOTE: classes and methods relating to data persistence are modelled after 
 // JsonSerializationDemo provided to us as an example for phase 2.
-public class JsonReaderTest extends JsonTest{
+public class JsonReaderTest extends JsonTest {
     JsonReader reader;
     Manager manager;
 
