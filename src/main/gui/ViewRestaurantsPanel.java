@@ -11,7 +11,10 @@ import javax.swing.event.ListSelectionListener;
 
 import model.Restaurant;
 
-// represents the panel in ManagerGUI that displays the list of restaurants and handles actions for list
+// Represents the panel in ManagerGUI that displays the list of restaurants and handles actions for list
+// NOTE: Majority of code relating to GUI is adapted from Java documentation
+// https://docs.oracle.com/javase/tutorial/uiswing/components/componentlist.html
+// and CPSC 210 example projects: SpaceInvaders, RobustTrafficLights.
 public class ViewRestaurantsPanel extends JPanel implements ListSelectionListener, ActionListener {
     private JScrollPane listScroller;
     private DefaultListModel<String> listModel;
@@ -27,6 +30,7 @@ public class ViewRestaurantsPanel extends JPanel implements ListSelectionListene
 
         scrollerSetUp();
         selectBtn = new JButton("View Restaurant");
+        selectBtn.setEnabled(false);
         selectBtn.addActionListener(this);
         selectBtn.setActionCommand("select");
 
@@ -64,12 +68,10 @@ public class ViewRestaurantsPanel extends JPanel implements ListSelectionListene
     @Override
     public void valueChanged(ListSelectionEvent e) {
         if (e.getValueIsAdjusting() == false) {
-
-            if (restaurantList.getSelectedIndex() == -1) {
-                selectBtn.setEnabled(false);
-    
-            } else {
+            if (restaurantList.getSelectedIndex() != -1) {
                 selectBtn.setEnabled(true);
+            } else {
+                selectBtn.setEnabled(false);
             }
         }
     }
@@ -84,6 +86,7 @@ public class ViewRestaurantsPanel extends JPanel implements ListSelectionListene
         }
     }
 
+    // EFFECTS: handles operation for selecting and viewing a restaurant's information
     public void selectRes() {
         int index = restaurantList.getSelectedIndex();
         Restaurant selRes = resBeingViewed.get(index);

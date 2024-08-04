@@ -13,7 +13,10 @@ import model.Restaurant;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
-// represents the main window for the Manager application
+// Represents the main window for the Manager application
+// NOTE: Majority of code relating to GUI is adapted from Java documentation
+// https://docs.oracle.com/javase/tutorial/uiswing/components/componentlist.html
+// and CPSC 210 example projects: SpaceInvaders, RobustTrafficLights.
 public class ManagerFrame extends JFrame implements ActionListener {
     private static final String JSON_STORE = "./data/manager.json";
 
@@ -36,14 +39,10 @@ public class ManagerFrame extends JFrame implements ActionListener {
     private ButtonGroup filterBtnGroup;
     private JPanel filterPanel;
 
-    // TODO delete before submitting (make a call to managerFrame from main class)
-    public static void main(String[] args) {
-        new ManagerFrame();
-    }
-
     // EFFECTS: constructs the main frame and sets up its components
     public ManagerFrame() {
         super("Restaurant Review Manager");
+
         this.jsonWriter = new JsonWriter(JSON_STORE);
         this.jsonReader = new JsonReader(JSON_STORE);
 
@@ -187,9 +186,12 @@ public class ManagerFrame extends JFrame implements ActionListener {
     // EFFECTS: loads manager from file
     private void loadManager() {
         try {
-            manager = jsonReader.read();
-            listPanel.displayRestaurants(manager.getRestaurants());
-            JOptionPane.showMessageDialog(this, "Manager loaded from " + JSON_STORE);
+            int input = JOptionPane.showConfirmDialog(this, "Load Manager from " + JSON_STORE + " ?",
+                    "Confirm Load", JOptionPane.OK_CANCEL_OPTION);
+            if (input == JOptionPane.OK_OPTION) {
+                manager = jsonReader.read();
+                listPanel.displayRestaurants(manager.getRestaurants());
+            }
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, "Unable to read from file " + JSON_STORE,
                     "Loading incomplete", JOptionPane.WARNING_MESSAGE);
@@ -200,14 +202,22 @@ public class ManagerFrame extends JFrame implements ActionListener {
     // EFFECTS: saves manager to file
     private void saveManager() {
         try {
-            jsonWriter.open();
-            jsonWriter.write(manager);
-            jsonWriter.close();
-            JOptionPane.showMessageDialog(this, "Manager saved to " + JSON_STORE);
+            int input = JOptionPane.showConfirmDialog(this, "Save Manager to " + JSON_STORE + " ?",
+                    "Confirm Save", JOptionPane.OK_CANCEL_OPTION);
+            if (input == JOptionPane.OK_OPTION) {
+                jsonWriter.open();
+                jsonWriter.write(manager);
+                jsonWriter.close();
+            }
         } catch (FileNotFoundException e) {
             JOptionPane.showMessageDialog(this, "Unable to find file " + JSON_STORE,
                     "Saving incomplete", JOptionPane.WARNING_MESSAGE);
         }
+    }
+
+    // EFFECTS: starts the application
+    public static void main(String[] args) {
+        new ManagerFrame();
     }
 
 }
