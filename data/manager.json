@@ -18,5 +18,9 @@
     {
         "address": "forestry building",
         "name": "Tim Horton's"
+    },
+    {
+        "address": "Commercial Drive",
+        "name": "Thai Basil"
     }
 ]}

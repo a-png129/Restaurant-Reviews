@@ -1,0 +1,213 @@
+package gui;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.List;
+
+import model.Manager;
+import model.Restaurant;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
+// represents the main window for the Manager application
+public class ManagerFrame extends JFrame implements ActionListener {
+    private static final String JSON_STORE = "./data/manager.json";
+
+    private Manager manager;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+    private List<Restaurant> resToView;
+
+    private JLabel welcomeMsg;
+    private JButton addResBtn;
+    private JButton filterBtn;
+    private JButton loadBtn;
+    private JButton saveBtn;
+    private JPanel btnPanel;
+    private ViewRestaurantsPanel listPanel;
+
+    private JRadioButton unreviewedBtn;
+    private JRadioButton reviewedBtn;
+    private JRadioButton allResBtn;
+    private ButtonGroup filterBtnGroup;
+    private JPanel filterPanel;
+
+    // TODO delete before submitting (make a call to managerFrame from main class)
+    public static void main(String[] args) {
+        new ManagerFrame();
+    }
+
+    // EFFECTS: constructs the main frame and sets up its components
+    public ManagerFrame() {
+        super("Restaurant Review Manager");
+        this.jsonWriter = new JsonWriter(JSON_STORE);
+        this.jsonReader = new JsonReader(JSON_STORE);
+
+        initComponents();
+        buttonPanelSetUp();
+
+        add(btnPanel, BorderLayout.WEST);
+        add(listPanel, BorderLayout.EAST);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        pack();
+        setVisible(true);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: instantiates main frame's components
+    private void initComponents() {
+        manager = new Manager();
+        welcomeMsg = new JLabel("Welcome to the Restaurant Review Manager!");
+        btnSetUp();
+        btnPanel = new JPanel(new GridLayout(6, 1));
+        listPanel = new ViewRestaurantsPanel();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: instantiates and sets up buttons
+    private void btnSetUp() {
+        addResBtn = new JButton("Add Restaurant");
+        filterBtn = new JButton("Filter Options");
+        loadBtn = new JButton("Load File");
+        saveBtn = new JButton("Save File");
+
+        addResBtn.setActionCommand("add");
+        filterBtn.setActionCommand("filter");
+        loadBtn.setActionCommand("load");
+        saveBtn.setActionCommand("save");
+
+        addResBtn.addActionListener(this);
+        filterBtn.addActionListener(this);
+        loadBtn.addActionListener(this);
+        saveBtn.addActionListener(this);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sets up button panel
+    private void buttonPanelSetUp() {
+        btnPanel.setBackground(Color.LIGHT_GRAY);
+        btnPanel.setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50));
+        btnPanel.add(welcomeMsg);
+        btnPanel.add(addResBtn);
+        btnPanel.add(filterBtn);
+        btnPanel.add(loadBtn);
+        btnPanel.add(saveBtn);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: processes and handles button events
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        switch (e.getActionCommand()) {
+            case "add":
+                addRestaurant();
+                break;
+            case "filter":
+                filterView();
+                break;
+            case "load":
+                loadManager();
+                break;
+            case "save":
+                saveManager();
+                break;
+            case "unreviewed":
+                resToView = manager.getUnreviewedRestaurants();
+                break;
+            case "reviewed":
+                resToView = manager.getReviewedRestaurants();
+                break;
+            case "all":
+                resToView = manager.getRestaurants();
+                break;
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: displays and processes operation for adding a new restaurant
+    private void addRestaurant() {
+        JTextField nameText = new JTextField(20);
+        JTextField locationText = new JTextField(20);
+
+        JPanel addResPanel = new JPanel(new GridLayout(2, 2));
+        addResPanel.add(new JLabel("Restaurant Name:"));
+        addResPanel.add(nameText);
+        addResPanel.add(new JLabel("Location:"));
+        addResPanel.add(locationText);
+
+        int input = JOptionPane.showConfirmDialog(this, addResPanel,
+                "Please Enter Restaurant Details", JOptionPane.OK_CANCEL_OPTION);
+        if (input == JOptionPane.OK_OPTION) {
+            manager.addRestaurant(new Restaurant(nameText.getText(), locationText.getText()));
+            listPanel.displayRestaurants(manager.getRestaurants());
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: displays and processes operation for filtering list of restaurants
+    private void filterView() {
+        filterBtnSetUp();
+
+        filterPanel = new JPanel(new GridLayout(3, 1));
+        filterPanel.add(unreviewedBtn);
+        filterPanel.add(reviewedBtn);
+        filterPanel.add(allResBtn);
+
+        int input = JOptionPane.showConfirmDialog(this, filterPanel,
+                "Please Select a Filter Option:", JOptionPane.OK_CANCEL_OPTION);
+        if (input == JOptionPane.OK_OPTION) {
+            listPanel.displayRestaurants(resToView);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sets up buttons for filter menu
+    private void filterBtnSetUp() {
+        unreviewedBtn = new JRadioButton("Unreviewed");
+        reviewedBtn = new JRadioButton("Reviewed");
+        allResBtn = new JRadioButton("All Restaurants");
+        unreviewedBtn.setActionCommand("unreviewed");
+        reviewedBtn.setActionCommand("reviewed");
+        allResBtn.setActionCommand("all");
+        unreviewedBtn.addActionListener(this);
+        reviewedBtn.addActionListener(this);
+        allResBtn.addActionListener(this);
+
+        filterBtnGroup = new ButtonGroup();
+        filterBtnGroup.add(unreviewedBtn);
+        filterBtnGroup.add(reviewedBtn);
+        filterBtnGroup.add(allResBtn);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads manager from file
+    private void loadManager() {
+        try {
+            manager = jsonReader.read();
+            listPanel.displayRestaurants(manager.getRestaurants());
+            JOptionPane.showMessageDialog(this, "Manager loaded from " + JSON_STORE);
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Unable to read from file " + JSON_STORE,
+                    "Loading incomplete", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: saves manager to file
+    private void saveManager() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(manager);
+            jsonWriter.close();
+            JOptionPane.showMessageDialog(this, "Manager saved to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            JOptionPane.showMessageDialog(this, "Unable to find file " + JSON_STORE,
+                    "Saving incomplete", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+}

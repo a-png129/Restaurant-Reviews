@@ -4,7 +4,6 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
-import java.util.ArrayList;
 
 import javax.swing.*;
 import javax.swing.event.ListSelectionEvent;
@@ -12,16 +11,31 @@ import javax.swing.event.ListSelectionListener;
 
 import model.Restaurant;
 
-public class ViewRestaurantsGUI extends JPanel implements ListSelectionListener, ActionListener {
+// represents the panel in ManagerGUI that displays the list of restaurants and handles actions for list
+public class ViewRestaurantsPanel extends JPanel implements ListSelectionListener, ActionListener {
     private JScrollPane listScroller;
     private DefaultListModel<String> listModel;
     private JList<String> restaurantList;
     private JButton selectBtn;
 
-    public ViewRestaurantsGUI() {
-        super();
-        setBorder(BorderFactory.createEmptyBorder(50, 100, 100, 100));
+    private List<Restaurant> resBeingViewed;
 
+    // EFFECTS: constructs the panel displaying list of restaurants
+    public ViewRestaurantsPanel() {
+        super();
+        setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50));
+
+        scrollerSetUp();
+        selectBtn = new JButton("View Restaurant");
+        selectBtn.addActionListener(this);
+        selectBtn.setActionCommand("select");
+
+        add(listScroller);
+        add(selectBtn);
+    }
+
+    // EFFECTS: sets up listScroller with an empty restaurantList
+    private void scrollerSetUp() {
         listModel = new DefaultListModel<>();
 
         restaurantList = new JList<>(listModel);
@@ -31,14 +45,9 @@ public class ViewRestaurantsGUI extends JPanel implements ListSelectionListener,
 
         listScroller = new JScrollPane(restaurantList);
         listScroller.setPreferredSize(new Dimension(300, 200));
-        add(listScroller);
-
-        selectBtn = new JButton("Select Restaurant");
-        selectBtn.addActionListener(this);
-        add(selectBtn);
     }
 
-    // EFFECTS: displays all restaurants in manager's list of restaurants
+    // EFFECTS: displays given list of restaurants
     public void displayRestaurants(List<Restaurant> resToView) {
         listModel.clear();
         if (!resToView.isEmpty()) {
@@ -47,27 +56,38 @@ public class ViewRestaurantsGUI extends JPanel implements ListSelectionListener,
                 listModel.addElement(name);
             }  
         }
+        resBeingViewed = resToView;
     }
 
+    // EFFECTS: processes selection event in restaurantList.
+    // Enables selectBtn if a selection has been made, disables selectBtn if not
     @Override
     public void valueChanged(ListSelectionEvent e) {
         if (e.getValueIsAdjusting() == false) {
 
             if (restaurantList.getSelectedIndex() == -1) {
-            //No selection, disable select button.
                 selectBtn.setEnabled(false);
     
             } else {
-            //Selection, enable the select button.
                 selectBtn.setEnabled(true);
             }
         }
     }
 
+    // EFFECTS: processes and handles selectBtn button event
     @Override
     public void actionPerformed(ActionEvent e) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
+        switch (e.getActionCommand()) {
+            case "select":
+                selectRes();
+                break;
+        }
+    }
+
+    public void selectRes() {
+        int index = restaurantList.getSelectedIndex();
+        Restaurant selRes = resBeingViewed.get(index);
+        new RestaurantFrame(selRes);
     }
 
 }

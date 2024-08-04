@@ -310,6 +310,8 @@ public class ManagerApp {
         programRunning = false;
     }
 
+    // MODIFIES: this
+    // EFFECTS: saves manager to file
     private void saveManager() {
         try {
             jsonWriter.open();
