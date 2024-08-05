@@ -14,3 +14,10 @@ Personally, I really enjoy visiting different restaurants and documenting new ex
 - As a user, I want to be able to add a review to a selected restaurant in the manager app, giving it a rating out of 10 and writing my comments.  
 - As a user, I want to be able to remove a review from a selected restaurant in the manager app.  
 - As a user, I want to have the option to load and save the state of the application.  
+
+## Instructions for Grader
+- You can generate the first required action related to the user story "adding multiple Xs to a Y" by clicking the "Add Restaurant" button and inputting the restaurant's name and location, as prompted. 
+- You can generate the second required action related to the user story "displaying a subset of the Xs that satisfy some criterion" by clicking the "Filter Options" button and selecting either "Unreviewed", "Reviewed", or all restaurants. (To add a review to a restaurant, select the restaurant in the list, click the "View Restaurant" button, and then the "Add Review" button in the Restaurant Details pop up window.)
+- You can locate my visual component by clicking the "View Restaurant" button for a restaurant that is reviewed (instructions above to add a review). The visual component is the star image that represents the corresponding rating.
+- You can save the state of my application by clicking the "Save File" button in the main window.
+- You can reload the state of my application by clicking the "Load File" button in the main window.
