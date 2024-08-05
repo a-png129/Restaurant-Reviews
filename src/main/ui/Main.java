@@ -2,15 +2,18 @@ package ui;
 
 import java.io.FileNotFoundException;
 
-// Main class to start the Manager application with the console UI. 
+// Main class to start the Manager application
 public class Main {
 
-    // EFFECTS: starts the Manager application with the console UI.
     public static void main(String[] args) {
-        try {
-            new ManagerApp();
-        } catch (FileNotFoundException e) {
-            System.out.println("Unable to run application: file not found.");
-        }
+        // Starts the Manager application with the console UI.
+        // try {
+        //     new ManagerApp();
+        // } catch (FileNotFoundException e) {
+        //     System.out.println("Unable to run application: file not found.");
+        // }
+
+        // Starts the Manager application with the GUI
+        new ManagerFrameGUI();
     }
 }

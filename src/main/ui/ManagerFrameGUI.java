@@ -238,9 +238,4 @@ public class ManagerFrameGUI extends JFrame implements ActionListener {
         }
     }
 
-    // EFFECTS: starts the application
-    public static void main(String[] args) {
-        new ManagerFrameGUI();
-    }
-
 }
