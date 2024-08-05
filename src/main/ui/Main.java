@@ -5,6 +5,7 @@ import java.io.FileNotFoundException;
 // Main class to start the Manager application
 public class Main {
 
+    // EFFECTS: Starts the Manager application by initializing the UI 
     public static void main(String[] args) {
         // Starts the Manager application with the console UI.
         // try {
