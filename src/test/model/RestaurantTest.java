@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+// Unit tests for the Restaurant class
 public class RestaurantTest {
 
     private Restaurant restaurant1;

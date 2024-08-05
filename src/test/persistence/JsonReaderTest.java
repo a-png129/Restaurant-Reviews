@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import model.Manager;
 import model.Restaurant;
 
+// Unit tests for the JsonReader class
 // NOTE: classes and methods relating to data persistence are modelled after 
 // JsonSerializationDemo provided to us as an example for phase 2.
 public class JsonReaderTest extends JsonTest {

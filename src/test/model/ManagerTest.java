@@ -8,6 +8,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+// Unit tests for the Manager class
 public class ManagerTest {
     private Manager manager;
     private Restaurant restaurant1;

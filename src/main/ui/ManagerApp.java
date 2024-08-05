@@ -15,7 +15,7 @@ import java.util.Scanner;
 // to add restaurants and rate restaurants that have been added. 
 // NOTE: the overarching structure of this class (particularly, methods involving 
 // user input) is based on the FlashcardReviewer from lab 3.
-// NOTE: methods relating to data persistence are modelled after JsonSerializationDemo 
+// Methods relating to data persistence are modelled after JsonSerializationDemo 
 // provided to us as an example for phase 2.
 public class ManagerApp {
     private static final String JSON_STORE = "./data/manager.json";
