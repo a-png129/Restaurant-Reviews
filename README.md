@@ -21,3 +21,30 @@ Personally, I really enjoy visiting different restaurants and documenting new ex
 - You can locate my visual component by clicking the "View Restaurant" button for a restaurant that is reviewed (instructions above to add a review). The visual component is the star image that represents the corresponding rating.
 - You can save the state of my application by clicking the "Save File" button in the main window.
 - You can reload the state of my application by clicking the "Load File" button in the main window.
+
+## Phase 4: Task 2
+Tue Aug 06 15:28:00 PDT 2024
+Added restaurant: McDonald's.
+
+Tue Aug 06 15:28:00 PDT 2024
+Returned all restaurants to view.
+
+Tue Aug 06 15:28:14 PDT 2024
+Added restaurant: Triple O's.
+
+Tue Aug 06 15:28:14 PDT 2024
+Returned all restaurants to view.
+
+Tue Aug 06 15:28:25 PDT 2024
+Added new review for: McDonald's.
+
+Tue Aug 06 15:28:30 PDT 2024
+Returned reviewed restaurants to view.
+
+Tue Aug 06 15:29:01 PDT 2024
+Modified review for: McDonald's.
+
+Tue Aug 06 15:29:25 PDT 2024
+Returned all restaurants to view.
+
+## Phase 4: Task 3

@@ -4,6 +4,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -11,6 +13,8 @@ import java.util.List;
 
 import model.Manager;
 import model.Restaurant;
+import model.Event;
+import model.EventLog;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
@@ -18,7 +22,7 @@ import persistence.JsonWriter;
 // NOTE: Majority of code relating to GUI is adapted from Java documentation
 // https://docs.oracle.com/javase/tutorial/uiswing/components/componentlist.html
 // and CPSC 210 example projects: SpaceInvaders, RobustTrafficLights.
-public class ManagerFrameGUI extends JFrame implements ActionListener {
+public class ManagerFrameGUI extends JFrame implements ActionListener, WindowListener {
     private static final String JSON_STORE = "./data/manager.json";
 
     private Manager manager;
@@ -53,6 +57,7 @@ public class ManagerFrameGUI extends JFrame implements ActionListener {
         add(btnPanel, BorderLayout.WEST);
         add(listPanel, BorderLayout.EAST);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
+        addWindowListener(this);
         pack();
         setVisible(true);
     }
@@ -236,6 +241,39 @@ public class ManagerFrameGUI extends JFrame implements ActionListener {
             JOptionPane.showMessageDialog(this, "Unable to find file " + JSON_STORE,
                     "Saving incomplete", JOptionPane.WARNING_MESSAGE);
         }
+    }
+
+    @Override
+    public void windowOpened(WindowEvent e) {
+    }
+
+    @Override
+    public void windowClosing(WindowEvent e) {
+        EventLog el = EventLog.getInstance();
+        for (Event event : el) {
+            System.out.println("\n" + event.getDate());
+            System.out.println(event.getDescription());
+        }
+    }
+
+    @Override
+    public void windowClosed(WindowEvent e) {
+    }
+
+    @Override
+    public void windowIconified(WindowEvent e) {
+    }
+
+    @Override
+    public void windowDeiconified(WindowEvent e) {
+    }
+
+    @Override
+    public void windowActivated(WindowEvent e) {
+    }
+
+    @Override
+    public void windowDeactivated(WindowEvent e) {
     }
 
 }

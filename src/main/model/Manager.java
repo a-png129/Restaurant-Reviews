@@ -23,6 +23,8 @@ public class Manager implements Writable {
     // EFFECTS: adds a restaurant to the manager's restaurants
     public void addRestaurant(Restaurant restaurant) {
         restaurants.add(restaurant);
+
+        EventLog.getInstance().logEvent(new Event("Added restaurant: " + restaurant.getName() + "."));
     }
 
     // EFFECTS: returns the unreviewed restaurants in restaurants
@@ -33,6 +35,7 @@ public class Manager implements Writable {
                 unreviewed.add(restaurant);
             }
         }
+        EventLog.getInstance().logEvent(new Event("Returned unreviewed restaurants to view."));
         return unreviewed;
     }
 
@@ -44,6 +47,7 @@ public class Manager implements Writable {
                 reviewed.add(restaurant);
             }
         }
+        EventLog.getInstance().logEvent(new Event("Returned reviewed restaurants to view."));
         return reviewed;
     }
 
@@ -53,6 +57,7 @@ public class Manager implements Writable {
     }
 
     public List<Restaurant> getRestaurants() {
+        EventLog.getInstance().logEvent(new Event("Returned all restaurants to view."));
         return restaurants;
     }
 

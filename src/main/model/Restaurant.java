@@ -23,8 +23,13 @@ public class Restaurant implements Writable {
     // MODIFIES: this
     // EFFECTS: adds a new review to the restaurant with the given rating and comments
     public void addReview(int rating, String comments) {
-        Review review = new Review(rating, comments);
-        this.review = review;
+        if (this.review == null) {
+            EventLog.getInstance().logEvent(new Event("Added new review for: " + name + "."));
+        } else {
+            EventLog.getInstance().logEvent(new Event("Modified review for: " + name + "."));
+        }
+        Review newReview = new Review(rating, comments);
+        this.review = newReview;
     }
 
     // EFFECTS: returns true if the restaurant has a review, and false if not
