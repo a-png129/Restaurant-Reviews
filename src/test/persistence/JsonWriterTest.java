@@ -13,8 +13,7 @@ import model.Manager;
 import model.Restaurant;
 
 // Unit tests for the JsonWriter class
-// NOTE: classes and methods relating to data persistence are modelled after 
-// JsonSerializationDemo provided to us as an example for phase 2.
+// NOTE: JsonWriterTest adapted from CPSC 210 JsonSerializationDemo.
 public class JsonWriterTest extends JsonTest {
     Manager manager;
     JsonWriter writer;

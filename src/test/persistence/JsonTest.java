@@ -7,8 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 // a super class to JsonWriterTest and JsonReaderTest that provides methods 
 // to check equality for Restaurant and for Review
-// NOTE: classes and methods relating to data persistence are modelled after 
-// JsonSerializationDemo provided to us as an example for phase 2.
+// NOTE: JsonTest class adapted from CPSC 210 JsonSerializationDemo.
 public class JsonTest {
     protected void checkRestaurant(String name, String address, Restaurant restaurant) {
         assertEquals(name, restaurant.getName());

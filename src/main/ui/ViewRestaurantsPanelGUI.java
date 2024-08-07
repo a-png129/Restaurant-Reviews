@@ -103,7 +103,7 @@ public class ViewRestaurantsPanelGUI extends JPanel implements ListSelectionList
     private void selectRes() {
         int index = restaurantList.getSelectedIndex();
         Restaurant selRes = resBeingViewed.get(index);
-        new RestaurantFrameGUI(selRes);
+        new RestaurantGUI(selRes);
     }
 
 }

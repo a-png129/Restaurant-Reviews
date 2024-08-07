@@ -22,7 +22,7 @@ import persistence.JsonWriter;
 // NOTE: Majority of code relating to GUI is adapted from Java documentation
 // https://docs.oracle.com/javase/tutorial/uiswing/components/componentlist.html
 // and CPSC 210 example projects: SpaceInvaders, RobustTrafficLights.
-public class ManagerFrameGUI extends JFrame implements ActionListener, WindowListener {
+public class ManagerGUI extends JFrame implements ActionListener, WindowListener {
     private static final String JSON_STORE = "./data/manager.json";
 
     private Manager manager;
@@ -50,7 +50,7 @@ public class ManagerFrameGUI extends JFrame implements ActionListener, WindowLis
     private JPanel filterPanel;
 
     // EFFECTS: constructs the main frame and sets up its components
-    public ManagerFrameGUI() {
+    public ManagerGUI() {
         super("Restaurant Review Manager");
         initComponents();
 

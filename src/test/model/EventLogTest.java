@@ -11,6 +11,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+// NOTE: EventLogTest class adapted from CPSC 210 AlarmSystem
 /**
  * Unit tests for the EventLog class
  */

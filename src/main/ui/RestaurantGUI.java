@@ -15,7 +15,7 @@ import model.Review;
 // NOTE: Majority of code relating to GUI is adapted from Java documentation
 // https://docs.oracle.com/javase/tutorial/uiswing/components/componentlist.html
 // and CPSC 210 example projects: SpaceInvaders, RobustTrafficLights.
-public class RestaurantFrameGUI extends JFrame implements ActionListener, ChangeListener {
+public class RestaurantGUI extends JFrame implements ActionListener, ChangeListener {
     private static final int RATING_MIN = 0;
     private static final int RATING_MAX = 10;
     private static final int RATING_INIT = 5;
@@ -43,7 +43,7 @@ public class RestaurantFrameGUI extends JFrame implements ActionListener, Change
 
     // EFFECTS: represents pop-up frame displaying a restaurant's information and
     // handles actions for that restaurant
-    public RestaurantFrameGUI(Restaurant selectedRes) {
+    public RestaurantGUI(Restaurant selectedRes) {
         super("Restaurant Details");
         this.restaurant = selectedRes;
         this.review = selectedRes.getReview();
@@ -173,7 +173,7 @@ public class RestaurantFrameGUI extends JFrame implements ActionListener, Change
         if (input == JOptionPane.OK_OPTION) {
             restaurant.addReview(ratingInput, commentsText.getText());
             dispose();
-            new RestaurantFrameGUI(restaurant);
+            new RestaurantGUI(restaurant);
         }
     }
 
@@ -186,7 +186,7 @@ public class RestaurantFrameGUI extends JFrame implements ActionListener, Change
         if (input == JOptionPane.OK_OPTION) {
             restaurant.addReview(ratingInput, commentsText.getText());
             dispose();
-            new RestaurantFrameGUI(restaurant);
+            new RestaurantGUI(restaurant);
         }
     }
 

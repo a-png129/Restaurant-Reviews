@@ -3,7 +3,7 @@ package model;
 import java.util.Calendar;
 import java.util.Date;
 
-// NOTE: Event class adapted from CPSC 210 
+// NOTE: Event class adapted from CPSC 210 AlarmSystem
 /**
  * Represents an alarm system event.
  */

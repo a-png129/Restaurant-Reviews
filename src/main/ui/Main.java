@@ -15,6 +15,6 @@ public class Main {
         // }
 
         // Starts the Manager application with the GUI
-        new ManagerFrameGUI();
+        new ManagerGUI();
     }
 }

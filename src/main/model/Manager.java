@@ -9,8 +9,6 @@ import org.json.JSONArray;
 import persistence.Writable;
 
 // A class representing a restaurant manager that keeps track of a list of restaurants
-// NOTE: methods relating to data persistence are modelled after JsonSerializationDemo 
-// provided to us as an example for phase 2.
 public class Manager implements Writable {
     private List<Restaurant> restaurants;
     
@@ -56,19 +54,22 @@ public class Manager implements Writable {
         return restaurants.size();
     }
 
+    // EFFECTS: returns all restaurants in restaurants 
     public List<Restaurant> getRestaurants() {
         EventLog.getInstance().logEvent(new Event("Returned all restaurants to view."));
         return restaurants;
     }
 
-    @Override
+    // NOTE: adapted from CPSC 210 JsonSerializationDemo 
     // EFFECTS: returns this manager's restaurants list as a JSON object
+    @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("restaurants", restaurantsToJson());
         return json;
     }
 
+    // NOTE: adapted from CPSC 210 JsonSerializationDemo 
     // EFFECTS: returns each restaurant in this manager as a JSON array
     private JSONArray restaurantsToJson() {
         JSONArray jsonArray = new JSONArray();

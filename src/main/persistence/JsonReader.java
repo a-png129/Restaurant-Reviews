@@ -12,8 +12,7 @@ import java.util.stream.Stream;
 import org.json.*;
 
 // Represents a reader that reads manager from JSON data stored in file
-// NOTE: classes and methods relating to data persistence are modelled after 
-// JsonSerializationDemo provided to us as an example for phase 2.
+// NOTE: JsonReader class adapted from CPSC 210 JsonSerializationDemo 
 public class JsonReader {
     private String source;
 

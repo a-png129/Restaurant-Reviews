@@ -13,11 +13,8 @@ import java.util.Scanner;
 
 // A class representing a restaurant manager application that allows the user
 // to add restaurants and rate restaurants that have been added. 
-// NOTE: the overarching structure of this class (particularly, methods involving 
-// user input) is based on the FlashcardReviewer from lab 3.
-// Methods relating to data persistence are modelled after JsonSerializationDemo 
-// provided to us as an example for phase 2.
-public class ManagerApp {
+// NOTE: ManagerApp class is adapted from CPSC 210 Lab 3 FlashcardReviewer.
+public class ManagerCLI {
     private static final String JSON_STORE = "./data/manager.json";
 
     private Manager manager;
@@ -28,7 +25,7 @@ public class ManagerApp {
     private JsonReader jsonReader;
 
     // EFFECTS: constructs new manager application with starting values
-    public ManagerApp() throws FileNotFoundException {
+    public ManagerCLI() throws FileNotFoundException {
         printLineBreak();
         System.out.println("Welcome to the Restaurant Review Manager!");
 
@@ -80,6 +77,7 @@ public class ManagerApp {
         }
     }
 
+    // NOTE: adapted from CPSC 210 JsonSerializationDemo 
     // MODIFIES: this
     // EFFECTS: loads manager from file
     private void loadManager() {
@@ -310,6 +308,7 @@ public class ManagerApp {
         programRunning = false;
     }
 
+    // NOTE: adapted from CPSC 210 JsonSerializationDemo 
     // MODIFIES: this
     // EFFECTS: saves manager to file
     private void saveManager() {
