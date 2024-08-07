@@ -55,6 +55,13 @@ public class RestaurantTest {
     void testAddReview() {
         restaurant1.addReview(7, "okay");
         assertTrue(restaurant1.isReviewed());
+        assertEquals(7, restaurant1.getReview().getRating());
+        assertEquals("okay", restaurant1.getReview().getComments());
+
+        restaurant1.addReview(8, "better");
+        assertTrue(restaurant1.isReviewed());
+        assertEquals(8, restaurant1.getReview().getRating());
+        assertEquals("better", restaurant1.getReview().getComments());
     }
 
     @Test
