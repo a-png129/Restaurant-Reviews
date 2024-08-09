@@ -5,7 +5,7 @@ import java.util.Date;
 
 // NOTE: Event class adapted from CPSC 210 AlarmSystem
 /**
- * Represents an alarm system event.
+ * Represents a restaurant manager event.
  */
 public class Event {
     private static final int HASH_CONSTANT = 13;

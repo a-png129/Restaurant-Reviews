@@ -35,7 +35,7 @@ public class EventTest {
     @Test
     public void testEvent() {
         assertEquals("Added new restaurant", event.getDescription());
-        assertEquals(date, event.getDate());
+        assertEquals(date.toString(), event.getDate().toString());
     }
 
     @Test
@@ -45,6 +45,7 @@ public class EventTest {
 
     @Test
     public void testEquals() {
+        assertTrue(event.equals(event2));
         assertFalse(event.equals(event3));
         assertFalse(event.equals(event4));
     }

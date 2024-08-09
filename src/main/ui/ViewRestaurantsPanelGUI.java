@@ -3,6 +3,7 @@ package ui;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.*;
@@ -37,6 +38,8 @@ public class ViewRestaurantsPanelGUI extends JPanel implements ListSelectionList
 
         add(listScroller);
         add(selectBtn);
+
+        resBeingViewed = new ArrayList<>();
     }
 
     // MODIFIES: this

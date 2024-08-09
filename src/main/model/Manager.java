@@ -18,7 +18,7 @@ public class Manager implements Writable {
     }
 
     // MODIFIES: this
-    // EFFECTS: adds a restaurant to the manager's restaurants
+    // EFFECTS: adds the given restaurant to the manager's restaurants
     public void addRestaurant(Restaurant restaurant) {
         restaurants.add(restaurant);
 

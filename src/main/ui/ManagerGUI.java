@@ -247,6 +247,7 @@ public class ManagerGUI extends JFrame implements ActionListener, WindowListener
     public void windowOpened(WindowEvent e) {
     }
 
+    // EFFECTS: prints out EventLog on exit
     @Override
     public void windowClosing(WindowEvent e) {
         EventLog el = EventLog.getInstance();

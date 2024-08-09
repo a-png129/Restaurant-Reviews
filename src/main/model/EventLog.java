@@ -6,7 +6,7 @@ import java.util.Iterator;
 
 // NOTE: EventLog class adapted from CPSC 210 AlarmSystem
 /**
- * Represents a log of alarm system events.
+ * Represents a log of restaurant manager events.
  * We use the Singleton Design Pattern to ensure that there is only
  * one EventLog in the system and that the system has global access
  * to the single instance of the EventLog.

@@ -11,8 +11,8 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
 
-// A class representing a restaurant manager application that allows the user
-// to add restaurants and rate restaurants that have been added. 
+// A class representing a restaurant manager application with a console UI that allows 
+// the user to add restaurants and review restaurants that have been added. 
 // NOTE: ManagerApp class is adapted from CPSC 210 Lab 3 FlashcardReviewer.
 public class ManagerCLI {
     private static final String JSON_STORE = "./data/manager.json";
